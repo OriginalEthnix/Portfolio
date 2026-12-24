@@ -19,7 +19,6 @@ import {
   Calendar,
   Cpu,
   ShieldCheck,
-  FileSearch,
 } from 'lucide-react';
 
 const STATUS_STYLES: Record<
@@ -270,9 +269,9 @@ function PatentCard({ patent, index }: { patent: Patent; index: number }) {
             transition={{ duration: 0.28, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
-            <div className="px-4 sm:px-5 pb-5 pt-4 border-t border-slate-800/80 grid grid-cols-1 lg:grid-cols-3 gap-5">
-              {/* Column 1: Filing Metadata */}
-              <div className="lg:col-span-2 space-y-5">
+            <div className="px-4 sm:px-5 pb-5 pt-4 border-t border-slate-800/80 space-y-5">
+              {/* Filing Metadata */}
+              <div className="space-y-5">
                 <div>
                   <div className="flex items-center gap-2 text-[10px] font-mono text-cyan-400 uppercase tracking-widest mb-2.5">
                     <ShieldCheck size={12} /> Official Application Record
@@ -402,88 +401,61 @@ function PatentCard({ patent, index }: { patent: Patent; index: number }) {
                 )}
               </div>
 
-              {/* Column 2: Official Document Slot */}
-              <div className="flex flex-col gap-3">
-                <div
-                  className="flex-1 rounded-xl border p-4 flex flex-col items-center justify-center text-center min-h-[190px]"
-                  style={{
-                    background:
-                      'radial-gradient(circle at top, rgba(6,182,212,0.12), rgba(5,7,13,0.92) 70%)',
-                    borderColor: 'rgba(6,182,212,0.28)',
-                  }}
-                >
-                  <FileSearch size={30} className="text-cyan-400 mb-3 opacity-85" />
-                  <div className="text-xs font-mono font-bold text-slate-200 mb-1">
-                    Official Publication Document
-                  </div>
-                  {hasDocUrl ? (
-                    <>
-                      <p className="text-[10px] font-mono text-slate-400 mb-3">
-                        Full patent journal / publication document attached.
-                      </p>
-                      <motion.a
-                        href={patent.documentUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider border"
-                        style={{
-                          background: 'rgba(6,182,212,0.18)',
-                          borderColor: 'rgba(6,182,212,0.55)',
-                          color: '#a5f3fc',
-                        }}
-                      >
-                        <ExternalLink size={12} /> View Document
-                      </motion.a>
-                    </>
-                  ) : (
-                    <>
-                      <p className="text-[10px] font-mono text-slate-500 leading-relaxed max-w-[220px]">
-                        Full official publication PDF and verification link are not attached yet and
-                        can be linked here once available.
-                      </p>
-                      <span className="mt-3 px-2 py-0.5 rounded-full text-[8px] font-mono uppercase tracking-widest border border-slate-800 text-slate-500">
-                        Document Pending Upload
-                      </span>
-                    </>
+              {/* Document & Verification Links (only rendered when available) */}
+              {(hasDocUrl || hasVerifyUrl) && (
+                <div className="flex flex-wrap gap-3">
+                  {hasDocUrl && (
+                    <motion.a
+                      href={patent.documentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider border"
+                      style={{
+                        background: 'rgba(6,182,212,0.18)',
+                        borderColor: 'rgba(6,182,212,0.55)',
+                        color: '#a5f3fc',
+                      }}
+                    >
+                      <ExternalLink size={12} /> View Official Document
+                    </motion.a>
+                  )}
+                  {hasVerifyUrl && (
+                    <motion.a
+                      href={patent.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border text-[10px] font-mono uppercase tracking-wider"
+                      style={{
+                        color: '#fde68a',
+                        borderColor: 'rgba(245,158,11,0.45)',
+                        background: 'rgba(245,158,11,0.12)',
+                      }}
+                    >
+                      <ExternalLink size={12} /> Verify on Patent Registry
+                    </motion.a>
                   )}
                 </div>
+              )}
 
-                {hasVerifyUrl && (
-                  <motion.a
-                    href={patent.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full py-2.5 px-3 rounded-lg border text-[10px] font-mono uppercase tracking-wider flex items-center justify-center gap-2"
-                    style={{
-                      color: '#fde68a',
-                      borderColor: 'rgba(245,158,11,0.45)',
-                      background: 'rgba(245,158,11,0.12)',
-                    }}
-                  >
-                    <ExternalLink size={12} /> Verify on Patent Registry
-                  </motion.a>
-                )}
-
-                {/* Status Distinction Notice */}
-                <div
-                  className="p-3 rounded-lg border text-[10px] font-mono leading-relaxed"
-                  style={{
-                    background: 'rgba(245, 158, 11, 0.06)',
-                    borderColor: 'rgba(245, 158, 11, 0.25)',
-                    color: '#cbd5e1',
-                  }}
-                >
-                  <span className="text-amber-400 font-bold uppercase">Status Note:</span>{' '}
-                  {patent.status === 'PUBLISHED'
-                    ? 'This is a published patent application under examination, not a granted patent.'
-                    : patent.status === 'FILED'
-                      ? 'This patent application has been filed and is awaiting publication.'
-                      : 'This patent has been officially granted.'}
-                </div>
+              {/* Status Distinction Notice */}
+              <div
+                className="p-3 rounded-lg border text-[10px] font-mono leading-relaxed"
+                style={{
+                  background: 'rgba(245, 158, 11, 0.06)',
+                  borderColor: 'rgba(245, 158, 11, 0.25)',
+                  color: '#cbd5e1',
+                }}
+              >
+                <span className="text-amber-400 font-bold uppercase">Status Note:</span>{' '}
+                {patent.status === 'PUBLISHED'
+                  ? 'This is a published patent application under examination, not a granted patent.'
+                  : patent.status === 'FILED'
+                    ? 'This patent application has been filed and is awaiting publication.'
+                    : 'This patent has been officially granted.'}
               </div>
             </div>
           </motion.div>
