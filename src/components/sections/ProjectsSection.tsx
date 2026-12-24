@@ -162,8 +162,14 @@ function ProjectClip({ project, index }: { project: Project; index: number }) {
                 </div>
               </div>
               <div className="text-[10px] font-mono truncate" style={{ color: `${project.color}cc` }}>
-                {project.category} · {project.stack.slice(0, 4).join(' • ')}
-                {project.stack.length > 4 ? ` +${project.stack.length - 4}` : ''}
+                {project.category}
+                {project.stack.length > 0 && (
+                  <>
+                    {' · '}
+                    {project.stack.slice(0, 4).join(' • ')}
+                    {project.stack.length > 4 ? ` +${project.stack.length - 4}` : ''}
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -264,24 +270,26 @@ function ProjectClip({ project, index }: { project: Project; index: number }) {
                         {statusInfo.label}
                       </span>
                     </div>
-                    <p className="text-xs font-mono text-slate-400 mb-3">
+                    <p className="text-xs font-mono text-slate-400">
                       {project.subtitle} · {project.category}
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.stack.map((t) => (
-                        <span
-                          key={t}
-                          className="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 rounded border whitespace-nowrap"
-                          style={{
-                            color: project.color,
-                            borderColor: `${project.color}40`,
-                            background: `${project.color}10`,
-                          }}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                    {project.stack.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-3">
+                        {project.stack.map((t) => (
+                          <span
+                            key={t}
+                            className="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 rounded border whitespace-nowrap"
+                            style={{
+                              color: project.color,
+                              borderColor: `${project.color}40`,
+                              background: `${project.color}10`,
+                            }}
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Description & Details */}

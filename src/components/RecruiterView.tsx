@@ -146,7 +146,9 @@ export default function RecruiterView() {
                 </h3>
                 <span className="text-xs text-gray-500">{project.category}</span>
               </div>
-              <p className="text-xs text-gray-600 italic mb-1.5">{project.stack.join(' · ')}</p>
+              {project.stack.length > 0 && (
+                <p className="text-xs text-gray-600 italic mb-1.5">{project.stack.join(' · ')}</p>
+              )}
               <p className="text-sm text-gray-700 leading-relaxed mb-1.5">{project.desc}</p>
               <ul className="list-disc list-inside text-sm text-gray-700 ml-2 space-y-0.5">
                 {project.outcome && (

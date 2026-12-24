@@ -11,7 +11,7 @@ export const socialLinks = {
   discord: "https://discord.com/users/dhruvwadhwa",
   spotify: "https://open.spotify.com/artist/284fVZiigW9PYX9aw9Xc6D?si=j6KV637WQ5u2dPUY6-DEEw",
   spotifyArtistId: "284fVZiigW9PYX9aw9Xc6D",
-  youtube: "https://www.youtube.com/@ethnix5123",
+  youtube: "https://youtube.com/@wadhwave",
   wadhwave: "https://www.instagram.com/wadhwave/",
 };
 
@@ -251,7 +251,25 @@ export const projects: Project[] = [
     voiceText:
       "FocusForge is an AI-powered productivity platform combining task management, Pomodoro focus sessions, work summaries, and Gemini API-powered insights with an interactive chatbot.",
     status: "COMPLETED",
-    note: "Full tech stack beyond Gemini API pending verification.",
+  },
+  {
+    id: "drone-rescue-system",
+    title: "Drone Rescue System",
+    subtitle: "Drone Rescue Project",
+    category: "Robotics / Systems",
+    gear: "Telemetry Dispatch Unit",
+    stack: [],
+    desc: "Drone Rescue System project hosted on GitHub. Detailed overview, tech stack, and key features will be added shortly.",
+    features: [
+      "Source repository available on GitHub",
+    ],
+    color: "#38bdf8",
+    glow: "rgba(56, 189, 248, 0.22)",
+    icon: "🚁",
+    voiceText:
+      "Drone Rescue System is available on GitHub. Detailed description and technical specifications will be updated soon.",
+    githubLink: "https://github.com/OriginalEthnix/DroneRescueSystem",
+    status: "COMPLETED",
   },
   {
     id: "unifixed",
@@ -614,7 +632,7 @@ export const experiences: Experience[] = [
     id: "communique-gsa",
     role: "Google Student Ambassador Program Intern",
     org: "Communiqué",
-    duration: "Dates pending verification",
+    duration: "Oct 2026 – Present",
     type: "Community",
     color: "#34d399",
     glow: "rgba(52, 211, 153, 0.2)",
@@ -633,9 +651,8 @@ export const experiences: Experience[] = [
     ],
     impact: "Connected students with Google product initiatives and campus-level learning activities.",
     skills: ["Community Management", "Communication", "Event Management", "Digital Marketing"],
-    note: "Official designation and internship dates pending verification.",
     voiceText:
-      "At Communiqué, I worked on initiatives associated with the Google Student Ambassador Program, supporting student engagement, product awareness campaigns, and campus events.",
+      "At Communiqué, since October 2026, I have worked on initiatives associated with the Google Student Ambassador Program, supporting student engagement, product awareness campaigns, and campus events.",
   },
   {
     id: "goated-builders",
@@ -871,7 +888,7 @@ export const leadership: LeadershipRole[] = [
     role: "GSA Program Intern",
     org: "Communiqué",
     color: "#60a5fa",
-    duration: "Dates TBC",
+    duration: "Oct 2026–Present",
     desc: "Supporting Google Student Ambassador Program initiatives, campus events, and student engagement.",
   },
   {
