@@ -10,6 +10,7 @@ import type { SectionId } from '@/stores/useStudioStore';
 const ASSISTANT_ITEMS: { label: string; target: SectionId; icon: string }[] = [
   { label: 'Tell me about Dhruv', target: 'hero', icon: '👤' },
   { label: 'Show projects', target: 'projects', icon: '🎵' },
+  { label: 'View patents & research', target: 'patents', icon: '📄' },
   { label: 'Show experiences', target: 'experience', icon: '📼' },
   { label: 'Show certifications', target: 'certificates', icon: '🏅' },
   { label: 'Show leadership mixer', target: 'leadership', icon: '🎚️' },

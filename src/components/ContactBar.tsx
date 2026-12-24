@@ -18,6 +18,7 @@ const CONTACT_ITEMS = [
 const NAV_SECTIONS: { id: SectionId; label: string; color: string }[] = [
   { id: 'hero', label: 'Home', color: '#f59e0b' },
   { id: 'projects', label: 'Projects', color: '#f97316' },
+  { id: 'patents', label: 'Patents', color: '#22d3ee' },
   { id: 'certificates', label: 'Certs', color: '#06b6d4' },
   { id: 'experience', label: 'Experience', color: '#a78bfa' },
   { id: 'leadership', label: 'Leadership', color: '#fbbf24' },

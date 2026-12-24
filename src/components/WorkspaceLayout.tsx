@@ -5,6 +5,7 @@ import { useStudioStore } from '@/stores/useStudioStore';
 import { Mic2, X } from 'lucide-react';
 import HeroSection from './HeroSection';
 import ProjectsSection from './sections/ProjectsSection';
+import PatentsSection from './sections/PatentsSection';
 import CertificatesSection from './sections/CertificatesSection';
 import ExperienceSection from './sections/ExperienceSection';
 import LeadershipSection from './sections/LeadershipSection';
@@ -17,6 +18,7 @@ import AchievementsSection from './sections/AchievementsSection';
 const sections = {
   hero: HeroSection,
   projects: ProjectsSection,
+  patents: PatentsSection,
   certificates: CertificatesSection,
   experience: ExperienceSection,
   leadership: LeadershipSection,

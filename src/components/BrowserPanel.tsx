@@ -6,6 +6,7 @@ import { useStudioStore, type SectionId } from '@/stores/useStudioStore';
 import {
   profile,
   projects,
+  patents,
   certificates,
   experiences,
   leadership,
@@ -25,6 +26,7 @@ import {
 const BROWSER_ITEMS: { id: SectionId; label: string; color: string; sub?: string[] }[] = [
   { id: 'hero', label: 'Home', color: '#f59e0b', sub: ['Overview', 'Session Log', 'Stats'] },
   { id: 'projects', label: 'Projects', color: '#f97316', sub: projects.map((p) => p.title) },
+  { id: 'patents', label: 'Patents & Research', color: '#06b6d4', sub: patents.map((p) => `App ${p.applicationNumber}`) },
   { id: 'certificates', label: 'Certificates', color: '#06b6d4', sub: certificates.map((c) => c.issuer) },
   { id: 'experience', label: 'Experiences', color: '#a78bfa', sub: experiences.map((e) => e.org.split('—')[0].trim()) },
   { id: 'leadership', label: 'Leadership', color: '#fbbf24', sub: leadership.map((l) => l.role) },

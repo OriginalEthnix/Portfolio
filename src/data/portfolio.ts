@@ -130,12 +130,53 @@ export interface Hobby {
   vibe: string;
 }
 
+export type PatentStatus = "PUBLISHED" | "FILED" | "GRANTED";
+
+export interface Patent {
+  id: string;
+  title: string;
+  applicationNumber: string;
+  status: PatentStatus;
+  statusNote: string;
+  patentOffice: string;
+  fieldOfInvention: string;
+  applicationType: string;
+  filingDate: string;
+  publicationDate: string;
+  publicationBasis?: string;
+  requestForExaminationDate?: string;
+  applicant: string;
+  inventors: string[];
+  researchDomain: string[];
+  role: string;
+  voiceText: string;
+  color: string;
+  glow: string;
+  abstract?: string;
+  publicationNumber?: string;
+  documentUrl?: string;
+  verifyUrl?: string;
+}
+
 export interface Achievement {
   id: string;
   title: string;
   subtitle: string;
-  category: "Tech" | "Leadership" | "Music" | "Business" | "Certification";
-  iconName: "Award" | "Star" | "Mic2" | "Users" | "Code" | "Trophy" | "Cpu" | "TrendingUp" | "Briefcase" | "Globe" | "GraduationCap";
+  description?: string;
+  category: "Tech" | "Leadership" | "Music" | "Business" | "Certification" | "Research & Intellectual Property";
+  iconName:
+    | "Award"
+    | "Star"
+    | "Mic2"
+    | "Users"
+    | "Code"
+    | "Trophy"
+    | "Cpu"
+    | "TrendingUp"
+    | "Briefcase"
+    | "Globe"
+    | "GraduationCap"
+    | "FileText";
   color: string;
 }
 
@@ -964,7 +1005,52 @@ export const skills: Record<"frontend" | "backend" | "databases" | "aiml" | "too
   ],
 };
 
+export const patents: Patent[] = [
+  {
+    id: "in-202641111183",
+    title: "A System and Method for Civic Infrastructure Monitoring",
+    applicationNumber: "202641111183",
+    status: "PUBLISHED",
+    statusNote: "Published Patent Application (Not a Granted Patent)",
+    patentOffice: "Intellectual Property India",
+    fieldOfInvention: "Electronics",
+    applicationType: "Ordinary Application",
+    filingDate: "16 September 2026",
+    publicationDate: "25 September 2026",
+    publicationBasis: "U/S 11A",
+    requestForExaminationDate: "18 September 2026",
+    applicant: "Vellore Institute of Technology, Chennai",
+    inventors: [
+      "Dhruv Wadhwa",
+      "Ayushi Singh",
+      "Nirvik Goswami",
+      "Dhanika Bhat",
+      "Yash Gharat",
+    ],
+    researchDomain: [
+      "Smart City Infrastructure",
+      "Civic Infrastructure Monitoring",
+      "Electronics",
+    ],
+    role: "Co-inventor",
+    voiceText:
+      "Published Indian patent application titled A System and Method for Civic Infrastructure Monitoring, application number 202641111183, filed on 16 September 2026 and published on 25 September 2026 with Vellore Institute of Technology, Chennai. This is a published patent application, not yet a granted patent.",
+    color: "#06b6d4",
+    glow: "rgba(6, 182, 212, 0.25)",
+  },
+];
+
 export const achievements: Achievement[] = [
+  {
+    id: "patent-civic-monitoring",
+    title: "Published Patent — Civic Infrastructure Monitoring",
+    subtitle: "App No. 202641111183 • 25 Sep 2026",
+    description:
+      'Co-inventor of a published Indian patent application titled "A System and Method for Civic Infrastructure Monitoring," with Vellore Institute of Technology, Chennai, published on 25 September 2026.',
+    category: "Research & Intellectual Property",
+    iconName: "FileText",
+    color: "#06b6d4",
+  },
   {
     id: "mckinsey-forward",
     title: "McKinsey Forward Program Completion",
@@ -1182,6 +1268,7 @@ const allSkillEntries = Object.values(skills).flat();
 
 export const sessionStats = {
   projectsShowcased: projects.length,
+  patents: patents.length,
   certifications: certificates.length,
   experiences: experiences.length,
   leadershipRoles: leadership.length,

@@ -42,6 +42,7 @@ export default function KeyboardShortcuts() {
       const keyToSection: Record<string, SectionId> = {
         '0': 'hero',
         'p': 'projects',
+        'r': 'patents',
         'c': 'certificates',
         'e': 'experience',
         'l': 'leadership',
@@ -90,6 +91,7 @@ export default function KeyboardShortcuts() {
             <div className="grid grid-cols-2 gap-x-6 gap-y-3">
               <Shortcut keyName="0" label="Home" />
               <Shortcut keyName="P" label="Projects" />
+              <Shortcut keyName="R" label="Patents & Research" />
               <Shortcut keyName="C" label="Certificates" />
               <Shortcut keyName="E" label="Experience" />
               <Shortcut keyName="L" label="Leadership" />

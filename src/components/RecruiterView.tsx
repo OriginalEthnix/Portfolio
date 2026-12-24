@@ -6,6 +6,7 @@ import {
   contactInfo,
   socialLinks,
   projects,
+  patents,
   experiences,
   leadership,
   certificates,
@@ -75,6 +76,9 @@ export default function RecruiterView() {
             <strong className="text-gray-900">{sessionStats.projectsShowcased}</strong> Projects Showcased
           </span>
           <span>
+            <strong className="text-gray-900">{sessionStats.patents}</strong> Published Patent{sessionStats.patents === 1 ? '' : 's'}
+          </span>
+          <span>
             <strong className="text-gray-900">{sessionStats.experiences}</strong> Experiences
           </span>
           <span>
@@ -88,6 +92,34 @@ export default function RecruiterView() {
           </span>
         </div>
       </header>
+
+      <section className="mb-8">
+        <h2 className="text-lg font-bold mb-3 uppercase tracking-wider text-gray-800 border-b border-gray-300 pb-1.5">
+          Patents &amp; Research ({patents.length})
+        </h2>
+        <div className="space-y-4">
+          {patents.map((patent) => {
+            const pubMonthYear = patent.publicationDate.replace(/^\d+\s+/, '');
+            return (
+              <div key={patent.id} className="break-inside-avoid">
+                <h3 className="text-base font-bold text-gray-900">{patent.title}</h3>
+                <p className="text-sm text-gray-700">
+                  {patent.role} | Indian Patent Application{' '}
+                  {patent.status === 'PUBLISHED'
+                    ? 'Published'
+                    : patent.status === 'GRANTED'
+                      ? 'Granted'
+                      : 'Filed'}
+                </p>
+                <p className="text-xs text-gray-600">
+                  Application No. {patent.applicationNumber} | {pubMonthYear}
+                </p>
+                <p className="text-xs text-gray-600">{patent.applicant}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="mb-8">
         <h2 className="text-lg font-bold mb-3 uppercase tracking-wider text-gray-800 border-b border-gray-300 pb-1.5">

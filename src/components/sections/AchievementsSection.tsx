@@ -13,6 +13,7 @@ import {
   Briefcase,
   Globe,
   GraduationCap,
+  FileText,
 } from 'lucide-react';
 import { achievements, sessionStats, type Achievement } from '@/data/portfolio';
 
@@ -28,6 +29,7 @@ const ICON_MAP: Record<Achievement['iconName'], React.ElementType> = {
   Briefcase,
   Globe,
   GraduationCap,
+  FileText,
 };
 
 export default function AchievementsSection() {
@@ -50,9 +52,10 @@ export default function AchievementsSection() {
 
       <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
         {/* Dynamic stat badges */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {[
             { label: 'Projects Showcased', value: sessionStats.projectsShowcased, color: '#f97316' },
+            { label: 'Patents Published', value: sessionStats.patents, color: '#22d3ee' },
             { label: 'Certifications', value: sessionStats.certifications, color: '#06b6d4' },
             { label: 'Experiences', value: sessionStats.experiences, color: '#a78bfa' },
             { label: 'Live Shows', value: sessionStats.performances, color: '#f59e0b' },
@@ -90,7 +93,7 @@ export default function AchievementsSection() {
                   style={{ background: `linear-gradient(135deg, ${item.color}, transparent)` }}
                 />
 
-                <div className="flex items-center gap-4 relative z-10">
+                <div className="flex items-start gap-4 relative z-10">
                   <div
                     className="w-10 h-10 rounded bg-slate-800 flex items-center justify-center shrink-0 border"
                     style={{ borderColor: '#2d3a4f' }}
@@ -103,6 +106,11 @@ export default function AchievementsSection() {
                     </div>
                     <h3 className="text-sm font-semibold text-slate-200 leading-snug">{item.title}</h3>
                     <p className="text-[10px] font-mono text-slate-400 mt-0.5 truncate">{item.subtitle}</p>
+                    {item.description && (
+                      <p className="text-[11px] text-slate-400 leading-relaxed mt-1.5">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
                 </div>
 

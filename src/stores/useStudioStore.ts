@@ -4,6 +4,7 @@ import { persist } from "zustand/middleware";
 export type SectionId =
   | "hero"
   | "projects"
+  | "patents"
   | "certificates"
   | "experience"
   | "leadership"
@@ -56,6 +57,9 @@ interface StudioStore {
 
   expandedExperiences: Set<string>;
   toggleExpandExperience: (id: string) => void;
+
+  expandedPatents: Set<string>;
+  toggleExpandPatent: (id: string) => void;
 
   // Currently playing audio (for project/cert voice notes)
   currentVoiceId: string | null;
@@ -128,6 +132,15 @@ export const useStudioStore = create<StudioStore>()(
         if (next.has(id)) next.delete(id);
         else next.add(id);
         set({ expandedExperiences: next });
+      },
+
+      expandedPatents: new Set(["in-202641111183"]),
+      toggleExpandPatent: (id) => {
+        const s = get().expandedPatents;
+        const next = new Set(s);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        set({ expandedPatents: next });
       },
 
       currentVoiceId: null,

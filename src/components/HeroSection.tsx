@@ -292,6 +292,7 @@ export default function HeroSection() {
             <div className="grid grid-cols-2 lg:flex lg:flex-col gap-1 mt-1 lg:mt-0">
               {[
                 { label: 'Projects', id: 'projects' as const, color: '#f97316' },
+                { label: 'Patents', id: 'patents' as const, color: '#22d3ee' },
                 { label: 'Certs', id: 'certificates' as const, color: '#06b6d4' },
                 { label: 'Experience', id: 'experience' as const, color: '#a78bfa' },
                 { label: 'Skills', id: 'skills' as const, color: '#34d399' },
@@ -363,6 +364,12 @@ export default function HeroSection() {
                 <span className="text-slate-500 text-[9px] uppercase">Awards</span>
                 <span className="text-slate-300 font-bold">
                   <AnimatedCounter value={sessionStats.achievements} />
+                </span>
+              </div>
+              <div className="col-span-2 flex items-center justify-between pt-2 mt-1 border-t border-cyan-500/20">
+                <span className="text-cyan-400/90 text-[9px] uppercase tracking-wider">Patents Published</span>
+                <span className="text-cyan-300 font-bold">
+                  <AnimatedCounter value={sessionStats.patents} />
                 </span>
               </div>
             </div>

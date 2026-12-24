@@ -18,6 +18,7 @@ import {
   User,
   Heart,
   Trophy,
+  FileText,
 } from 'lucide-react';
 
 type CommandItem = {
@@ -82,6 +83,7 @@ export default function CommandPalette() {
   const commands: CommandItem[] = [
     navItem('hero', 'Home', <Home size={14} />),
     navItem('projects', 'Projects', <Folder size={14} />),
+    navItem('patents', 'Patents & Research', <FileText size={14} />),
     navItem('certificates', 'Certificates', <FileBadge size={14} />),
     navItem('experience', 'Experience', <Briefcase size={14} />),
     navItem('leadership', 'Leadership', <Award size={14} />),
