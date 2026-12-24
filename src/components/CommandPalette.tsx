@@ -3,7 +3,22 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStudioStore, SectionId } from '@/stores/useStudioStore';
-import { Search, Folder, FileBadge, Briefcase, Award, Code, Music, Mail, Download, User } from 'lucide-react';
+import { contactInfo, socialLinks } from '@/data/portfolio';
+import {
+  Search,
+  Home,
+  Folder,
+  FileBadge,
+  Briefcase,
+  Award,
+  Code,
+  Music,
+  Mail,
+  Download,
+  User,
+  Heart,
+  Trophy,
+} from 'lucide-react';
 
 type CommandItem = {
   id: string;
@@ -17,14 +32,26 @@ export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const { setActiveSection } = useStudioStore();
+  const { setActiveSection, toggleRecruiterMode } = useStudioStore();
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const openPalette = () => {
+    setSearch('');
+    setSelectedIndex(0);
+    setIsOpen(true);
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.ctrlKey || e.metaKey)) {
+      if (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
-        setIsOpen((prev) => !prev);
+        setIsOpen((prev) => {
+          if (!prev) {
+            setSearch('');
+            setSelectedIndex(0);
+          }
+          return !prev;
+        });
       }
       if (e.key === 'Escape' && isOpen) {
         setIsOpen(false);
@@ -36,9 +63,8 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (isOpen) {
-      setSearch('');
-      setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 100);
+      const timer = setTimeout(() => inputRef.current?.focus(), 60);
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 
@@ -54,20 +80,33 @@ export default function CommandPalette() {
   });
 
   const commands: CommandItem[] = [
+    navItem('hero', 'Home', <Home size={14} />),
     navItem('projects', 'Projects', <Folder size={14} />),
     navItem('certificates', 'Certificates', <FileBadge size={14} />),
     navItem('experience', 'Experience', <Briefcase size={14} />),
     navItem('leadership', 'Leadership', <Award size={14} />),
     navItem('skills', 'Skills', <Code size={14} />),
+    navItem('achievements', 'Achievements', <Trophy size={14} />),
+    navItem('hobbies', 'Hobbies', <Heart size={14} />),
     navItem('music', 'Music', <Music size={14} />),
     navItem('contact', 'Contact', <Mail size={14} />),
+    {
+      id: 'action-recruiter',
+      title: 'Toggle Recruiter / Resume Mode',
+      icon: <User size={14} />,
+      group: 'Actions',
+      action: () => {
+        toggleRecruiterMode();
+        setIsOpen(false);
+      },
+    },
     {
       id: 'action-resume',
       title: 'Download Resume',
       icon: <Download size={14} />,
       group: 'Actions',
       action: () => {
-        window.open('/resume.pdf', '_blank');
+        window.open(contactInfo.resume, '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       },
     },
@@ -77,7 +116,7 @@ export default function CommandPalette() {
       icon: <Code size={14} />,
       group: 'Actions',
       action: () => {
-        window.open('https://github.com/OriginalEthnix', '_blank');
+        window.open(socialLinks.github, '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       },
     },
@@ -87,19 +126,18 @@ export default function CommandPalette() {
       icon: <User size={14} />,
       group: 'Actions',
       action: () => {
-        window.open('https://linkedin.com/in/dhruv-wadhwa-2b8b97264', '_blank');
+        window.open(socialLinks.linkedin, '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       },
     },
   ];
 
-  const filteredCommands = commands.filter(c => c.title.toLowerCase().includes(search.toLowerCase()));
-
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [search]);
+  const filteredCommands = commands.filter((c) =>
+    c.title.toLowerCase().includes(search.toLowerCase())
+  );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (filteredCommands.length === 0) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filteredCommands.length);
@@ -110,15 +148,22 @@ export default function CommandPalette() {
     }
     if (e.key === 'Enter') {
       e.preventDefault();
-      const cmd = filteredCommands[selectedIndex];
+      const cmd = filteredCommands[selectedIndex] ?? filteredCommands[0];
       if (cmd) cmd.action();
     }
   };
 
+  // Expose helper safely for any future trigger while keeping openPalette clean
+  void openPalette;
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-[20vh]" style={{ background: 'rgba(5, 7, 13, 0.7)', backdropFilter: 'blur(4px)' }} onClick={() => setIsOpen(false)}>
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[20vh] px-4"
+          style={{ background: 'rgba(5, 7, 13, 0.7)', backdropFilter: 'blur(4px)' }}
+          onClick={() => setIsOpen(false)}
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -129,24 +174,34 @@ export default function CommandPalette() {
             style={{ background: '#0a0f1a', borderColor: '#1e293b' }}
           >
             <div className="flex items-center px-4 py-3 border-b" style={{ borderColor: '#1e293b' }}>
-              <Search size={16} className="text-slate-500 mr-3" />
+              <Search size={16} className="text-slate-500 mr-3 shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setSelectedIndex(0);
+                }}
                 onKeyDown={handleKeyDown}
-                placeholder="Search commands... (e.g., 'Projects')"
+                placeholder="Search commands... (e.g., 'Projects', 'Achievements')"
                 className="w-full bg-transparent border-none outline-none text-slate-200 placeholder:text-slate-600 font-mono text-sm"
               />
               <div className="flex items-center gap-1 ml-3">
-                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono border" style={{ background: '#1e293b', borderColor: '#2d3a4f', color: '#94a3b8' }}>ESC</span>
+                <span
+                  className="px-1.5 py-0.5 rounded text-[9px] font-mono border"
+                  style={{ background: '#1e293b', borderColor: '#2d3a4f', color: '#94a3b8' }}
+                >
+                  ESC
+                </span>
               </div>
             </div>
 
             <div className="max-h-[60vh] overflow-y-auto p-2">
               {filteredCommands.length === 0 ? (
-                <div className="px-4 py-8 text-center text-slate-500 font-mono text-xs">No commands found.</div>
+                <div className="px-4 py-8 text-center text-slate-500 font-mono text-xs">
+                  No commands found.
+                </div>
               ) : (
                 filteredCommands.map((cmd, idx) => (
                   <div
@@ -154,7 +209,7 @@ export default function CommandPalette() {
                     className="flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-colors"
                     style={{
                       background: idx === selectedIndex ? '#1e293b' : 'transparent',
-                      color: idx === selectedIndex ? '#e2e8f0' : '#94a3b8'
+                      color: idx === selectedIndex ? '#e2e8f0' : '#94a3b8',
                     }}
                     onMouseEnter={() => setSelectedIndex(idx)}
                     onClick={() => cmd.action()}

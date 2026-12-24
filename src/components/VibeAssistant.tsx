@@ -3,13 +3,17 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStudioStore } from '@/stores/useStudioStore';
+import { profile } from '@/data/portfolio';
 import { MessageCircle, X, Minus, ChevronRight } from 'lucide-react';
 import type { SectionId } from '@/stores/useStudioStore';
 
 const ASSISTANT_ITEMS: { label: string; target: SectionId; icon: string }[] = [
   { label: 'Tell me about Dhruv', target: 'hero', icon: '👤' },
   { label: 'Show projects', target: 'projects', icon: '🎵' },
-  { label: 'Show leadership experience', target: 'leadership', icon: '🎚️' },
+  { label: 'Show experiences', target: 'experience', icon: '📼' },
+  { label: 'Show certifications', target: 'certificates', icon: '🏅' },
+  { label: 'Show leadership mixer', target: 'leadership', icon: '🎚️' },
+  { label: 'Show achievements', target: 'achievements', icon: '🏆' },
   { label: 'Show music journey', target: 'music', icon: '🎤' },
   { label: 'View skills', target: 'skills', icon: '🎛️' },
   { label: 'Get in touch', target: 'contact', icon: '📤' },
@@ -86,7 +90,7 @@ export default function VibeAssistant() {
 
               {/* Footer */}
               <div className="mt-3 pt-2 border-t border-slate-800">
-                <div className="text-[8px] font-mono text-slate-700 text-center">VIBE ASSISTANT v2.0 — Plugin by VIBE STUDIO</div>
+                <div className="text-[8px] font-mono text-slate-700 text-center">VIBE ASSISTANT v{profile.version} — Plugin by VIBE STUDIO</div>
               </div>
             </div>
           </motion.div>

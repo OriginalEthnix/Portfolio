@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useStudioStore } from '@/stores/useStudioStore';
 import { useLofiEngine } from '@/stores/useLofiEngine';
@@ -27,16 +27,18 @@ function SessionTimer() {
   );
 }
 
+const EQ_BAR_PEAKS = [11, 15, 9, 14, 12];
+
 function EqBars({ isPlaying }: { isPlaying: boolean }) {
   return (
     <div className="flex items-end gap-0.5 h-4">
-      {[...Array(5)].map((_, i) => (
+      {EQ_BAR_PEAKS.map((peak, i) => (
         <motion.div
           key={i}
           className="w-0.5 rounded-full"
           style={{ background: '#f59e0b', minHeight: 2 }}
           animate={isPlaying ? {
-            height: ['4px', `${6 + Math.random() * 10}px`, '4px'],
+            height: ['4px', `${peak}px`, '4px'],
           } : { height: '3px' }}
           transition={{ duration: 0.4 + i * 0.08, repeat: Infinity, delay: i * 0.06 }}
         />
@@ -120,7 +122,7 @@ export default function TopBar() {
             <span className="text-xs font-black tracking-widest text-amber-500" style={{ fontFamily: 'var(--font-geist-mono)' }}>
               VIBE STUDIO
             </span>
-            <span className="text-[9px] font-mono text-slate-600">v1.0.0</span>
+            <span className="text-[9px] font-mono text-slate-600">v{profile.version}</span>
             <span className="text-[9px] font-mono px-1.5 py-0.5 rounded flex items-center gap-1.5" style={{ background: '#0f3020', color: '#34d399' }}>
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 led-pulse" />
               SESSION ACTIVE

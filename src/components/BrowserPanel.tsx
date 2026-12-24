@@ -4,20 +4,35 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStudioStore, type SectionId } from '@/stores/useStudioStore';
 import {
-  ChevronRight, ChevronDown, Folder, FolderOpen,
-  Music2, Award, Briefcase, Star, Zap, Heart, Mic2, Mail, PanelLeftClose, PanelLeft
+  profile,
+  projects,
+  certificates,
+  experiences,
+  leadership,
+  hobbies,
+  achievements,
+  musicData,
+} from '@/data/portfolio';
+import {
+  ChevronRight,
+  ChevronDown,
+  Folder,
+  FolderOpen,
+  PanelLeftClose,
+  PanelLeft,
 } from 'lucide-react';
 
-const BROWSER_ITEMS: { id: SectionId; label: string; icon: React.ElementType; color: string; sub?: string[] }[] = [
-  { id: 'projects', label: 'Projects', icon: Zap, color: '#f97316', sub: ['UniFixed', 'Smart City', 'Midas Core', 'Goal Tracker', 'Library MS'] },
-  { id: 'certificates', label: 'Certificates', icon: Award, color: '#06b6d4', sub: ['IBM AI', 'IBM Software Eng.', 'Scaler JavaScript', 'JPMorgan Forage', 'Google Gen AI', 'NPTEL Forest Mgmt'] },
-  { id: 'experience', label: 'Experiences', icon: Briefcase, color: '#a78bfa', sub: ['FYI HR Head', 'Open Source Dev', 'Music Club Core', 'AI Club Mgmt', 'Stage Coord.', 'QDLAI Workshop', 'FYI Committee', 'Wakhra Punjab'] },
-  { id: 'leadership', label: 'Leadership', icon: Star, color: '#fbbf24', sub: ['HR Head', 'Stage Coord.', 'Workshop Coord.', 'Open Source', 'AI Club Mgmt'] },
-  { id: 'skills', label: 'Skills', icon: Music2, color: '#34d399', sub: ['Frontend', 'Backend', 'Databases', 'AI / ML', 'Tools'] },
-  { id: 'hobbies', label: 'Hobbies', icon: Heart, color: '#f472b6', sub: ['Rap', 'Music Production', 'Public Speaking', 'Event Hosting', 'Gym & Fitness', 'Content Creation'] },
-  { id: 'music', label: 'Music', icon: Mic2, color: '#ef4444', sub: ['WADHWAVE', 'Discography', 'Performances', 'Rap Battles', 'Projects'] },
-  { id: 'achievements', label: 'Achievements', icon: Star, color: '#10b981', sub: ['Performances', 'Projects', 'Certifications', 'Leadership'] },
-  { id: 'contact', label: 'Contact', icon: Mail, color: '#60a5fa', sub: ['Email', 'LinkedIn', 'GitHub', 'Instagram', 'Resume'] },
+const BROWSER_ITEMS: { id: SectionId; label: string; color: string; sub?: string[] }[] = [
+  { id: 'hero', label: 'Home', color: '#f59e0b', sub: ['Overview', 'Session Log', 'Stats'] },
+  { id: 'projects', label: 'Projects', color: '#f97316', sub: projects.map((p) => p.title) },
+  { id: 'certificates', label: 'Certificates', color: '#06b6d4', sub: certificates.map((c) => c.issuer) },
+  { id: 'experience', label: 'Experiences', color: '#a78bfa', sub: experiences.map((e) => e.org.split('—')[0].trim()) },
+  { id: 'leadership', label: 'Leadership', color: '#fbbf24', sub: leadership.map((l) => l.role) },
+  { id: 'skills', label: 'Skills', color: '#34d399', sub: ['Frontend', 'Backend', 'Databases', 'AI / ML', 'Tools', 'Business & Pro'] },
+  { id: 'achievements', label: 'Achievements', color: '#10b981', sub: achievements.slice(0, 6).map((a) => a.title) },
+  { id: 'hobbies', label: 'Hobbies', color: '#f472b6', sub: hobbies.map((h) => h.name) },
+  { id: 'music', label: 'Music', color: '#ef4444', sub: [musicData.artistName, 'Discography', 'Live Setlog', 'Spotify'] },
+  { id: 'contact', label: 'Contact', color: '#60a5fa', sub: ['Email', 'LinkedIn', 'GitHub', 'Instagram', 'Resume'] },
 ];
 
 function BrowserItem({
@@ -25,19 +40,21 @@ function BrowserItem({
   isActive,
   onSelect,
 }: {
-  item: typeof BROWSER_ITEMS[number];
+  item: (typeof BROWSER_ITEMS)[number];
   isActive: boolean;
   onSelect: (id: SectionId) => void;
 }) {
   const [expanded, setExpanded] = useState(isActive);
-  const Icon = item.icon;
   const FolderIcon = expanded ? FolderOpen : Folder;
   const ChevronIcon = expanded ? ChevronDown : ChevronRight;
 
   return (
     <div>
       <motion.div
-        onClick={() => { setExpanded(!expanded); onSelect(item.id); }}
+        onClick={() => {
+          setExpanded(!expanded);
+          onSelect(item.id);
+        }}
         whileHover={{ x: 2 }}
         className="flex items-center gap-1.5 px-2 py-1 cursor-pointer rounded-sm group"
         style={{
@@ -47,13 +64,13 @@ function BrowserItem({
         <ChevronIcon size={10} style={{ color: item.color, opacity: 0.7 }} />
         <FolderIcon size={12} style={{ color: item.color }} />
         <span
-          className="text-[11px] font-mono"
+          className="text-[11px] font-mono truncate"
           style={{ color: isActive ? item.color : '#94a3b8' }}
         >
           {item.label}
         </span>
         {isActive && (
-          <div className="ml-auto w-1 h-1 rounded-full" style={{ background: item.color }} />
+          <div className="ml-auto w-1 h-1 rounded-full shrink-0" style={{ background: item.color }} />
         )}
       </motion.div>
 
@@ -66,14 +83,16 @@ function BrowserItem({
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            {item.sub.map((s) => (
+            {item.sub.map((s, idx) => (
               <div
-                key={s}
-                className="flex items-center gap-2 pl-7 py-0.5 cursor-pointer hover:bg-white/5"
+                key={`${item.id}-${s}-${idx}`}
+                className="flex items-center gap-2 pl-7 pr-2 py-0.5 cursor-pointer hover:bg-white/5"
                 onClick={() => onSelect(item.id)}
               >
-                <div className="w-1 h-1 rounded-full opacity-40" style={{ background: item.color }} />
-                <span className="text-[10px] font-mono text-slate-600 hover:text-slate-400 transition-colors">{s}</span>
+                <div className="w-1 h-1 rounded-full opacity-40 shrink-0" style={{ background: item.color }} />
+                <span className="text-[10px] font-mono text-slate-600 hover:text-slate-400 transition-colors truncate">
+                  {s}
+                </span>
               </div>
             ))}
           </motion.div>
@@ -88,7 +107,7 @@ export default function BrowserPanel() {
 
   return (
     <div className="hidden md:flex h-full">
-      {/* Toggle button (always visible) */}
+      {/* Toggle button */}
       <motion.button
         onClick={toggleBrowser}
         className="absolute left-0 top-1/2 -translate-y-1/2 z-30 w-5 flex items-center justify-center py-3 cursor-pointer rounded-r"
@@ -110,7 +129,7 @@ export default function BrowserPanel() {
           <motion.div
             key="browser"
             initial={{ width: 0, opacity: 0 }}
-            animate={{ width: 180, opacity: 1 }}
+            animate={{ width: 196, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
             className="h-full overflow-hidden shrink-0 border-r flex flex-col"
@@ -131,7 +150,7 @@ export default function BrowserPanel() {
             {/* File path */}
             <div className="px-2 py-1 border-b" style={{ borderColor: '#0f172a' }}>
               <span className="text-[9px] font-mono text-slate-700">
-                ~/portfolio/<span style={{ color: '#f59e0b' }}>v1.0.0</span>
+                ~/portfolio/<span style={{ color: '#f59e0b' }}>v{profile.version}</span>
               </span>
             </div>
 

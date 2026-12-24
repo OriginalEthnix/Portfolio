@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStudioStore } from '@/stores/useStudioStore';
+import { profile } from '@/data/portfolio';
 
 const STEPS = [
   { label: 'Initializing audio engine…', delay: 400 },
@@ -21,17 +22,24 @@ export default function StartupScreen() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
     STEPS.forEach((step, i) => {
-      setTimeout(() => {
-        setVisibleSteps((prev) => [...prev, i]);
-        setProgress(Math.round(((i + 1) / STEPS.length) * 100));
-      }, step.delay);
+      timers.push(
+        setTimeout(() => {
+          setVisibleSteps((prev) => [...prev, i]);
+          setProgress(Math.round(((i + 1) / STEPS.length) * 100));
+        }, step.delay)
+      );
     });
 
-    setTimeout(() => {
-      setDone(true);
-      setTimeout(() => completeStartup(), 600);
-    }, 2900);
+    timers.push(
+      setTimeout(() => {
+        setDone(true);
+        timers.push(setTimeout(() => completeStartup(), 600));
+      }, 2900)
+    );
+
+    return () => timers.forEach(clearTimeout);
   }, [completeStartup]);
 
   return (
@@ -95,7 +103,7 @@ export default function StartupScreen() {
               </div>
             </div>
             <div className="text-xs font-mono tracking-[0.3em] text-slate-500 uppercase">
-              v1.0.0 &nbsp;|&nbsp; Dhruv_Wadhwa_Portfolio.flp
+              v{profile.version} &nbsp;|&nbsp; Dhruv_Wadhwa_Portfolio.flp
             </div>
           </motion.div>
 

@@ -95,7 +95,7 @@ export const useStudioStore = create<StudioStore>()(
         const newKeys = (get().typedKeys + key).slice(-8); // "wadhwave" is 8 chars
         set({ typedKeys: newKeys });
         if (newKeys === "wadhwave") {
-          set({ isArtistMode: true, typedKeys: "" });
+          set({ isArtistMode: true, activeSection: "music", typedKeys: "" });
         }
       },
       resetTypedKeys: () => set({ typedKeys: "" }),

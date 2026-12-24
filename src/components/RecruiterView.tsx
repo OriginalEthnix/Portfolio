@@ -1,7 +1,18 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { profile, projects, experiences, leadership, certificates, skills } from '@/data/portfolio';
+import {
+  profile,
+  contactInfo,
+  socialLinks,
+  projects,
+  experiences,
+  leadership,
+  certificates,
+  achievements,
+  skills,
+  sessionStats,
+} from '@/data/portfolio';
 import { useStudioStore } from '@/stores/useStudioStore';
 
 export default function RecruiterView() {
@@ -11,11 +22,11 @@ export default function RecruiterView() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen bg-white text-gray-900 p-8 md:p-16 max-w-4xl mx-auto relative"
+      transition={{ duration: 0.4 }}
+      className="min-h-screen bg-white text-gray-900 p-6 sm:p-10 md:p-14 max-w-4xl mx-auto relative"
       style={{ fontFamily: 'Georgia, serif' }}
     >
-      <div className="fixed top-6 right-6 md:top-10 md:right-10 z-50 flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700 shadow-xl backdrop-blur-md">
+      <div className="fixed top-4 right-4 md:top-8 md:right-8 z-50 flex items-center gap-2 bg-slate-900/90 px-3 py-2 rounded-xl border border-slate-700 shadow-xl backdrop-blur-md print:hidden">
         <span className="text-[10px] font-mono uppercase tracking-widest text-slate-300">Vibe Mode</span>
         <motion.button
           onClick={toggleRecruiterMode}
@@ -37,84 +48,184 @@ export default function RecruiterView() {
         </motion.button>
       </div>
 
-      <header className="mb-8 pb-6 border-b-2 border-gray-900 text-center mt-12 md:mt-0">
-        <h1 className="text-4xl font-bold mb-2">{profile.name}</h1>
-        <p className="text-lg text-gray-600 mb-1">{profile.education}</p>
-        <p className="text-sm text-gray-500">{profile.university}</p>
-        <p className="mt-4 text-gray-700 max-w-2xl mx-auto italic">{profile.bio}</p>
+      <header className="mb-8 pb-6 border-b-2 border-gray-900 text-center mt-14 md:mt-0">
+        <h1 className="text-3xl sm:text-4xl font-bold mb-2">{profile.name}</h1>
+        <p className="text-base sm:text-lg text-gray-700 mb-1">
+          {profile.education} — {profile.university}
+        </p>
+        <p className="text-xs sm:text-sm text-gray-600 mb-3">
+          {contactInfo.location} ·{' '}
+          <a href={`mailto:${contactInfo.email}`} className="underline">
+            {contactInfo.email}
+          </a>
+          {contactInfo.phone ? ` · ${contactInfo.phone}` : ''} ·{' '}
+          <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className="underline">
+            GitHub
+          </a>{' '}
+          ·{' '}
+          <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
+            LinkedIn
+          </a>
+        </p>
+        <p className="text-sm text-gray-700 max-w-2xl mx-auto italic">{profile.bio}</p>
+
+        {/* Compact dynamic summary bar */}
+        <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-gray-600">
+          <span>
+            <strong className="text-gray-900">{sessionStats.projectsShowcased}</strong> Projects Showcased
+          </span>
+          <span>
+            <strong className="text-gray-900">{sessionStats.experiences}</strong> Experiences
+          </span>
+          <span>
+            <strong className="text-gray-900">{sessionStats.certifications}</strong> Certifications
+          </span>
+          <span>
+            <strong className="text-gray-900">{sessionStats.techStack}</strong> Skills
+          </span>
+          <span>
+            <strong className="text-gray-900">{sessionStats.performances}</strong> Live Shows
+          </span>
+        </div>
       </header>
 
       <section className="mb-8">
-        <h2 className="text-xl font-bold mb-4 uppercase tracking-wider text-gray-700 border-b pb-2">Technical Arsenal</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <h3 className="font-semibold text-gray-600 mb-1">Frontend & Backend</h3>
-            <p className="text-sm text-gray-700 leading-relaxed">
-              {skills.frontend.map(s => s.name).join(', ')} • {skills.backend.map(s => s.name).join(', ')}
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-gray-600 mb-1">Databases, AI & Tools</h3>
-            <p className="text-sm text-gray-700 leading-relaxed">
-              {skills.databases.map(s => s.name).join(', ')} • {skills.aiml.map(s => s.name).join(', ')} • {skills.tools.map(s => s.name).join(', ')}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-8">
-        <h2 className="text-xl font-bold mb-4 uppercase tracking-wider text-gray-700 border-b pb-2">Projects</h2>
-        <div className="space-y-6">
-          {projects.map((project, i) => (
-            <div key={i}>
-              <h3 className="text-lg font-bold text-gray-800">{project.title} <span className="text-sm font-normal text-gray-500">— {project.subtitle}</span></h3>
-              <p className="text-xs text-gray-500 italic mb-2">{project.stack.join(' • ')}</p>
-              <p className="text-sm text-gray-700 leading-relaxed mb-2">{project.desc}</p>
-              <ul className="list-disc list-inside text-sm text-gray-600 ml-2 space-y-1">
-                <li><span className="font-semibold">Outcome:</span> {project.outcome}</li>
-                <li><span className="font-semibold">Key Feature:</span> {project.features[0]}</li>
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mb-8">
-        <h2 className="text-xl font-bold mb-4 uppercase tracking-wider text-gray-700 border-b pb-2">Experience & Leadership</h2>
-        <div className="space-y-5">
-          {experiences.map((exp, i) => (
-            <div key={i}>
-              <h3 className="text-md font-bold text-gray-800">{exp.role}</h3>
-              <div className="text-sm text-gray-500 mb-1">{exp.org} ({exp.duration})</div>
-              <ul className="list-disc list-inside text-sm text-gray-700 ml-2 space-y-0.5">
-                {exp.responsibilities.slice(0, 2).map((resp, j) => (
-                  <li key={j}>{resp}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          {leadership.map((lead, i) => (
-            <div key={`l-${i}`} className="text-sm text-gray-700">
-              <span className="font-bold">{lead.role}</span> at {lead.org} ({lead.duration}) — {lead.desc}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mb-8">
-        <h2 className="text-xl font-bold mb-4 uppercase tracking-wider text-gray-700 border-b pb-2">Certifications</h2>
-        <ul className="list-disc list-inside text-sm text-gray-700 space-y-1.5 ml-2">
-          {certificates.map((cert, i) => (
-            <li key={i}>
-              <span className="font-semibold">{cert.name}</span> — {cert.issuer} ({cert.date})
+        <h2 className="text-lg font-bold mb-3 uppercase tracking-wider text-gray-800 border-b border-gray-300 pb-1.5">
+          Key Highlights & Achievements
+        </h2>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 list-disc list-inside text-sm text-gray-700">
+          {achievements.map((item) => (
+            <li key={item.id}>
+              <span className="font-semibold text-gray-900">{item.title}</span>
+              <span className="text-gray-500"> — {item.subtitle}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <footer className="pt-8 border-t border-gray-300 text-center text-sm text-gray-500">
-        <p>This is the minimal print-friendly view. Toggle &quot;Vibe Mode&quot; to experience the full interactive portfolio.</p>
-        <p className="mt-2">Generated from VIBE STUDIO v1.0.0</p>
+      <section className="mb-8">
+        <h2 className="text-lg font-bold mb-3 uppercase tracking-wider text-gray-800 border-b border-gray-300 pb-1.5">
+          Technical & Professional Skills
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <h3 className="font-semibold text-gray-800 mb-1">Frontend & Backend</h3>
+            <p className="text-gray-700 leading-relaxed">
+              {skills.frontend.map((s) => s.name).join(', ')} ·{' '}
+              {skills.backend.map((s) => s.name).join(', ')}
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-800 mb-1">Databases, AI/ML & Tools</h3>
+            <p className="text-gray-700 leading-relaxed">
+              {skills.databases.map((s) => s.name).join(', ')} ·{' '}
+              {skills.aiml.map((s) => s.name).join(', ')} ·{' '}
+              {skills.tools.map((s) => s.name).join(', ')}
+            </p>
+          </div>
+          <div className="md:col-span-2">
+            <h3 className="font-semibold text-gray-800 mb-1">Business & Professional</h3>
+            <p className="text-gray-700 leading-relaxed">
+              {skills.business.map((s) => s.name).join(', ')}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="text-lg font-bold mb-3 uppercase tracking-wider text-gray-800 border-b border-gray-300 pb-1.5">
+          Projects ({projects.length} Showcased)
+        </h2>
+        <div className="space-y-5">
+          {projects.map((project) => (
+            <div key={project.id} className="break-inside-avoid">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-base font-bold text-gray-900">
+                  {project.title}{' '}
+                  <span className="text-sm font-normal text-gray-600">— {project.subtitle}</span>
+                </h3>
+                <span className="text-xs text-gray-500">{project.category}</span>
+              </div>
+              <p className="text-xs text-gray-600 italic mb-1.5">{project.stack.join(' · ')}</p>
+              <p className="text-sm text-gray-700 leading-relaxed mb-1.5">{project.desc}</p>
+              <ul className="list-disc list-inside text-sm text-gray-700 ml-2 space-y-0.5">
+                {project.outcome && (
+                  <li>
+                    <span className="font-semibold">Outcome:</span> {project.outcome}
+                  </li>
+                )}
+                {project.features.slice(0, 2).map((feat) => (
+                  <li key={feat}>{feat}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="text-lg font-bold mb-3 uppercase tracking-wider text-gray-800 border-b border-gray-300 pb-1.5">
+          Professional Experience & Leadership
+        </h2>
+        <div className="space-y-4">
+          {experiences.map((exp) => (
+            <div key={exp.id} className="break-inside-avoid">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-base font-bold text-gray-900">
+                  {exp.role} <span className="font-normal text-gray-600">— {exp.org}</span>
+                </h3>
+                <span className="text-xs text-gray-500">{exp.duration}</span>
+              </div>
+              {exp.description && (
+                <p className="text-sm text-gray-700 mt-0.5">{exp.description}</p>
+              )}
+              <ul className="list-disc list-inside text-sm text-gray-700 ml-2 mt-1 space-y-0.5">
+                {exp.achievements.slice(0, 2).map((ach) => (
+                  <li key={ach}>{ach}</li>
+                ))}
+                {exp.responsibilities.slice(0, 2).map((resp) => (
+                  <li key={resp}>{resp}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 pt-4 border-t border-gray-200">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-gray-700 mb-2">
+            Leadership Summary ({leadership.length})
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-700">
+            {leadership.map((lead) => (
+              <div key={lead.id}>
+                <span className="font-semibold text-gray-900">{lead.role}</span> — {lead.org} (
+                {lead.duration})
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-8">
+        <h2 className="text-lg font-bold mb-3 uppercase tracking-wider text-gray-800 border-b border-gray-300 pb-1.5">
+          Certifications ({certificates.length})
+        </h2>
+        <ul className="list-disc list-inside text-sm text-gray-700 space-y-1.5 ml-2">
+          {certificates.map((cert) => (
+            <li key={cert.id}>
+              <span className="font-semibold text-gray-900">{cert.name}</span> — {cert.issuer} (
+              {cert.date})
+              {cert.credentialId ? ` · ID: ${cert.credentialId}` : ''}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer className="pt-6 border-t border-gray-300 text-center text-xs text-gray-500">
+        <p>
+          Minimal print-friendly resume view. Toggle &quot;Vibe Mode&quot; for the full interactive DAW
+          portfolio experience.
+        </p>
+        <p className="mt-1">Generated from VIBE STUDIO v{profile.version}</p>
       </footer>
     </motion.div>
   );

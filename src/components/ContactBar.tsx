@@ -1,8 +1,9 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { useStudioStore, type SectionId } from '@/stores/useStudioStore';
-import { contactInfo, socialLinks } from '@/data/portfolio';
+import { socialLinks } from '@/data/portfolio';
 import { Code, Briefcase, Camera, PlaySquare, Music, Mail } from 'lucide-react';
 
 const CONTACT_ITEMS = [
@@ -15,15 +16,22 @@ const CONTACT_ITEMS = [
 ];
 
 const NAV_SECTIONS: { id: SectionId; label: string; color: string }[] = [
+  { id: 'hero', label: 'Home', color: '#f59e0b' },
   { id: 'projects', label: 'Projects', color: '#f97316' },
   { id: 'certificates', label: 'Certs', color: '#06b6d4' },
   { id: 'experience', label: 'Experience', color: '#a78bfa' },
   { id: 'leadership', label: 'Leadership', color: '#fbbf24' },
   { id: 'skills', label: 'Skills', color: '#34d399' },
+  { id: 'achievements', label: 'Achievements', color: '#10b981' },
   { id: 'hobbies', label: 'Hobbies', color: '#f472b6' },
   { id: 'music', label: 'Music', color: '#ef4444' },
   { id: 'contact', label: 'Contact', color: '#60a5fa' },
 ];
+
+type DockStyle = CSSProperties & {
+  '--dock-color': string;
+  '--dock-bg': string;
+};
 
 export default function ContactBar() {
   const { activeSection, setActiveSection } = useStudioStore();
@@ -60,23 +68,26 @@ export default function ContactBar() {
 
       {/* Contact strip */}
       <div className="flex flex-wrap items-center gap-2 px-3 py-2">
-        {CONTACT_ITEMS.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            target={item.href.startsWith('http') ? '_blank' : undefined}
-            rel="noopener noreferrer"
-            className="social-dock-btn flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[10px] font-mono uppercase tracking-wider cursor-pointer shrink-0"
-            style={{
-              color: '#94a3b8',
-              '--dock-color': item.color,
-              '--dock-bg': `${item.color}10`,
-            } as any}
-          >
-            <item.icon size={12} />
-            <span>{item.label}</span>
-          </a>
-        ))}
+        {CONTACT_ITEMS.map((item) => {
+          const style: DockStyle = {
+            color: '#94a3b8',
+            '--dock-color': item.color,
+            '--dock-bg': `${item.color}10`,
+          };
+          return (
+            <a
+              key={item.label}
+              href={item.href}
+              target={item.href.startsWith('http') ? '_blank' : undefined}
+              rel="noopener noreferrer"
+              className="social-dock-btn flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[10px] font-mono uppercase tracking-wider cursor-pointer shrink-0"
+              style={style}
+            >
+              <item.icon size={12} />
+              <span>{item.label}</span>
+            </a>
+          );
+        })}
       </div>
     </div>
   );

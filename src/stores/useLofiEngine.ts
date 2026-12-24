@@ -11,7 +11,6 @@ interface LofiEngineState {
   
   isMuffled: boolean;
   filterIntensity: number; // 0 to 100
-  isRecruiterMode: boolean;
   
   initAudio: () => Promise<void>;
   play: () => Promise<void>;
@@ -23,8 +22,7 @@ interface LofiEngineState {
   
   toggleMuffle: () => void;
   setFilterIntensity: (intensity: number) => void;
-  toggleRecruiterMode: () => void;
-  getFrequencyData: () => Uint8Array | null;
+  getFrequencyData: () => Uint8Array<ArrayBuffer> | null;
   
   interruptForVoiceover: () => void;
   resumeFromVoiceover: () => void;
@@ -43,7 +41,7 @@ let globalSourceNode: MediaElementAudioSourceNode | null = null;
 let globalGainNode: GainNode | null = null;
 let globalFilterNode: BiquadFilterNode | null = null;
 let globalAnalyserNode: AnalyserNode | null = null;
-let globalFrequencyData: Uint8Array | null = null;
+let globalFrequencyData: Uint8Array<ArrayBuffer> | null = null;
 let audioInstanceCount = 0;
 let isInitializing = false;
 
@@ -57,7 +55,6 @@ export const useLofiEngine = create<LofiEngineState>()(
       
       isMuffled: false,
       filterIntensity: 100,
-      isRecruiterMode: false,
       autoplayBlocked: false,
       dismissAutoplayError: () => set({ autoplayBlocked: false }),
 
@@ -73,7 +70,8 @@ export const useLofiEngine = create<LofiEngineState>()(
         isInitializing = true;
 
         try {
-          globalAudioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+          const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          globalAudioContext = new AudioCtx();
           globalAudioElement = new Audio();
           
           audioInstanceCount++;
@@ -290,15 +288,10 @@ export const useLofiEngine = create<LofiEngineState>()(
         }
       },
 
-      toggleRecruiterMode: () => {
-        const { isRecruiterMode } = get();
-        set({ isRecruiterMode: !isRecruiterMode });
-      },
-
       getFrequencyData: () => {
         const { playState } = get();
         if (globalAnalyserNode && globalFrequencyData && (playState === 'playing' || playState === 'ai_override')) {
-          globalAnalyserNode.getByteFrequencyData(globalFrequencyData as any);
+          globalAnalyserNode.getByteFrequencyData(globalFrequencyData);
           return globalFrequencyData;
         }
         return null;
